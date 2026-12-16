@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { LESSONS, starsFor } from '../src/chapter';
 import { solve } from '../src/honey';
-import { place } from '../src/place';
+import { inside, isLoop, place } from '../src/place';
 const all = LESSONS.flatMap((l) => l.qs.map((q) => ({ l, q })));
 
 it('every question has consistent answers and both languages', () => {
@@ -32,3 +32,13 @@ it('objects never overlap or leave the field', () => {
   }
 });
 it('gives stars for first tries', () => expect([starsFor(6, 6), starsFor(4, 6), starsFor(3, 5), starsFor(1, 6)]).toEqual([3, 2, 2, 1]));
+
+it('knows when a pen line goes around something', () => {
+  const ring = (turns: number) => Array.from({ length: 40 }, (_, i): [number, number] => [100 + 40 * Math.cos((i / 39) * 6.283 * turns), 100 + 30 * Math.sin((i / 39) * 6.283 * turns)]);
+  expect(isLoop(ring(1))).toBe(true);
+  expect(isLoop(ring(0.9))).toBe(true); // ends do not quite meet
+  expect(isLoop(ring(0.5))).toBe(false);
+  expect(isLoop([[0, 0], [50, 2], [100, 0]])).toBe(false);
+  expect(inside([100, 100], ring(1))).toBe(true);
+  expect(inside([150, 100], ring(1))).toBe(false);
+});

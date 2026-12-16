@@ -26,3 +26,16 @@ export function place(n: number, scatter: boolean, wide: boolean, seed: number) 
   const j = () => (scatter ? (rand() * 2 - 1) * 0.09 : 0);
   return { cols, rows, items: cells.map(([c, r]) => ({ x: (c + 0.5 + j()) / cols, y: (r + 0.5 + j()) / rows })) };
 }
+
+type Pt = [number, number];
+/** Does this line close up into a loop? Children rarely join the ends exactly, so a gap is fine. */
+export function isLoop(p: Pt[]) {
+  const xs = p.map((a) => a[0]), ys = p.map((a) => a[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+  const a = p[0], b = p[p.length - 1];
+  return Math.min(w, h) > 18 && Math.hypot(a[0] - b[0], a[1] - b[1]) < Math.hypot(w, h) * 0.5;
+}
+export function inside([x, y]: Pt, p: Pt[]) {
+  let on = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) on = !on;
+  return on;
+}

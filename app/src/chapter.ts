@@ -106,17 +106,17 @@ export const T = {
   en: {
     chapter: 'Chapter 1', name: 'Counting', check: 'Check', next: 'Next', again: 'Try again', map: 'Map', replay: 'Play again', nextStop: 'Next lesson',
     praise: ['Well done!', 'Brilliant!', 'You got it!', 'Super counting!', 'Wonderful!'],
-    hint: { count: 'Tap each one to count. The numbers will help you.', hands: 'Tap each finger to count it.', dice: 'Find one kind first and tap each one.', cards: 'Tap the card you want, then count its flowers.', strips: 'A full row is 10. Tap a row to count it.', chart: 'Say the numbers out loud in order.', honey: 'Find two numbers you know. What goes between them?', hop: 'Tap the frog to make it hop.', pen: 'Circle 3 marbles, then 3 more.' },
+    hint: { count: 'Circle each one with the pen, or tap it. The numbers will help you.', hands: 'Tap each finger to count it.', dice: 'Find one kind first. Circle or tap each one.', cards: 'Tap the card you want, then count its flowers.', frame: 'A full row is 5. The whole box is 10.', strips: 'A full row is 10. Tap a row to count it.', chart: 'Say the numbers out loud in order.', honey: 'Find two numbers you know. What goes between them?', hop: 'Tap the frog to make it hop.', pen: 'Circle 3 marbles, then 3 more.' },
     close: 'So close! Check it once more.', some: 'Good try! The green ones are right.', look: 'Let’s look at it together.', first: (a: number, b: number) => `${a} of ${b} right on the first try`,
-    noVoice: 'This device has no English voice.', listen: 'Listen', sound: 'Sound', del: 'Delete', back: 'Back to the map', stars: 'stars', pink: 'Pink', blue: 'Blue', medal: 'Counting champion!',
+    noVoice: 'This device has no English voice.', listen: 'Listen', sound: 'Sound', del: 'Delete', back: 'Back to the map', stars: 'stars', pink: 'Pink', blue: 'Blue', level: 'Level', medals: 'Medals', left: 'Move left', right: 'Move right', medal: 'Counting champion!',
     hand: 'Tap', penT: 'Pen', marker: 'Highlighter', eraser: 'Eraser', undo: 'Undo', clear: 'Clear drawing', paper: 'Change paper', colour: 'Colour', tools: 'Drawing tools',
   },
   ur: {
     chapter: 'باب 1', name: 'گنتی', check: 'جواب دیکھیں', next: 'آگے', again: 'دوبارہ کوشش', map: 'نقشہ', replay: 'دوبارہ کھیلیں', nextStop: 'اگلا سبق',
     praise: ['شاباش!', 'بہت خوب!', 'بالکل درست!', 'زبردست!', 'کمال کر دیا!'],
-    hint: { count: 'ہر ایک کو چھو کر گنیں۔', hands: 'ہر انگلی کو چھو کر گنیں۔', dice: 'پہلے ایک قسم ڈھونڈیں اور چھوئیں۔', cards: 'کارڈ چنیں، پھر پھول گنیں۔', strips: 'پوری قطار 10 ہے۔ قطار کو چھوئیں۔', chart: 'عدد ترتیب سے بول کر پڑھیں۔', honey: 'دو معلوم عدد دیکھیں۔ ان کے بیچ کیا آئے گا؟', hop: 'مینڈک کو چھوئیں، وہ کودے گا۔', pen: '3 کنچوں پر دائرہ لگائیں، پھر 3 اور۔' },
+    hint: { count: 'ہر ایک پر قلم سے دائرہ لگائیں یا اسے چھوئیں، اور گنیں۔', hands: 'ہر انگلی کو چھو کر گنیں۔', dice: 'پہلے ایک قسم ڈھونڈیں، پھر دائرہ لگائیں یا چھوئیں۔', cards: 'کارڈ چنیں، پھر پھول گنیں۔', frame: 'پوری قطار 5 ہے۔ پورا ڈبہ 10 ہے۔', strips: 'پوری قطار 10 ہے۔ قطار کو چھوئیں۔', chart: 'عدد ترتیب سے بول کر پڑھیں۔', honey: 'دو معلوم عدد دیکھیں۔ ان کے بیچ کیا آئے گا؟', hop: 'مینڈک کو چھوئیں، وہ کودے گا۔', pen: '3 کنچوں پر دائرہ لگائیں، پھر 3 اور۔' },
     close: 'بہت قریب! ایک بار پھر دیکھیں۔', some: 'اچھی کوشش! سبز والے درست ہیں۔', look: 'آئیں مل کر دیکھتے ہیں۔', first: (a: number, b: number) => `${b} میں سے ${a} پہلی بار میں درست`,
-    noVoice: 'اس ڈیوائس میں اردو آواز موجود نہیں۔', listen: 'سنیں', sound: 'آواز', del: 'مٹائیں', back: 'نقشے پر واپس', stars: 'ستارے', pink: 'گلابی', blue: 'نیلے', medal: 'گنتی کے چیمپئن!',
+    noVoice: 'اس ڈیوائس میں اردو آواز موجود نہیں۔', listen: 'سنیں', sound: 'آواز', del: 'مٹائیں', back: 'نقشے پر واپس', stars: 'ستارے', pink: 'گلابی', blue: 'نیلے', level: 'لیول', medals: 'تمغے', left: 'بائیں جائیں', right: 'دائیں جائیں', medal: 'گنتی کے چیمپئن!',
     hand: 'چھوئیں', penT: 'قلم', marker: 'ہائی لائٹر', eraser: 'ربڑ', undo: 'واپس', clear: 'سب مٹائیں', paper: 'کاغذ بدلیں', colour: 'رنگ', tools: 'ڈرائنگ',
   },
 };

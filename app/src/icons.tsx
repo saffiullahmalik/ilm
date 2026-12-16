@@ -15,3 +15,18 @@ const paths = {
   next: <path {...p} strokeWidth="4" d="M5 12h13M12.5 6l6 6-6 6" />,
 };
 export const Icon = ({ n }: { n: keyof typeof paths }) => <svg viewBox="0 0 24 24" aria-hidden="true">{paths[n]}</svg>;
+
+/** Desk tools, drawn as real things. The pen and marker show the chosen colour. */
+export const ToolArt = ({ n, ink }: { n: 'hand' | 'pen' | 'marker' | 'eraser'; ink: string }) => (
+  <svg viewBox="0 0 48 48" aria-hidden="true">{{
+    hand: <><path d="M17 27V10a4 4 0 018 0v11l10 2.500q5 1.500 4.500 7L38 37q-1.500 7-8 7h-5q-4 0-7-4l-7.500-9.500q-2-3 .5-4.500t4.500 0z" fill="#dc9f72" stroke="#85472a" strokeWidth="2.4" strokeLinejoin="round" /><path d="M25 21v6M31 23v5" stroke="#85472a" strokeWidth="2" strokeLinecap="round" /><path d="M11 10q1-6 6-8M31 10q-1-5-5-8" stroke="#fbc02d" strokeWidth="3" fill="none" strokeLinecap="round" /></>,
+    pen: <><path d="M6 42l3.500-11L33 7.500l7.500 7.500L17 38.500z" fill={ink} /><path d="M13.500 35L36.800 11.200l3.700 3.800L17 38.500z" fill="#000" opacity=".22" /><path d="M6 42l3.500-11 7.500 7.500z" fill="#f3d3a4" /><path d="M6 42l1.500-4.800 3.300 3.300z" fill={ink} /><path d="M30 10.500l7.500 7.500 4-4q2-2 0-4L38 6.500q-2-2-4 0z" fill="#fff6e3" /><path d="M30 10.500l7.500 7.500" stroke="#fbc02d" strokeWidth="3.500" /></>,
+    marker: <><path d="M15 26L32 6l11 9.500L26 35.500z" fill="#fbc02d" /><path d="M21 31L38 11l5 4.500L26 35.500z" fill="#e79a14" /><path d="M15 26l11 9.500-4 4H15.500L11 35z" fill="#fff6e3" /><path d="M11 35l4.500 4.500L12 43H5z" fill={ink} /></>,
+    eraser: <><path d="M7 29L25 9q2-2 4.500 0L41 19q2 2 0 4.500L24 42h-8L7 34q-2-2 0-5z" fill="#2b5fa8" /><path d="M7 29l7-7.500L30.500 36 24 42h-8L7 34q-2-2 0-5z" fill="#f06a95" /><path d="M14 21.500L30.500 36l3-3L17 18.200z" fill="#fff6e3" /></>,
+  }[n]}</svg>
+);
+export const NavArt = ({ n }: { n: 'map' | 'medal' }) => (
+  <svg viewBox="0 0 48 48" aria-hidden="true">{n === 'map'
+    ? <><path d="M4 12l13-6 14 6 13-6v30l-13 6-14-6-13 6z" fill="#fff6e3" /><path d="M17 6l14 6v30l-14-6z" fill="#a9d68a" /><path d="M31 12l13-6v30l-13 6z" fill="#8bd0d2" /><path d="M9 33q6-8 13-5t15-9" fill="none" stroke="#d8344b" strokeWidth="3" strokeDasharray="4 4.500" strokeLinecap="round" /><path d="M37 21q-7-7 0-12 7 5 0 12z" fill="#d8344b" /></>
+    : <><path d="M14 4h9l4 15-8 4zM34 4h-9l-4 15 8 4z" fill="#d8344b" /><path d="M34 4h-9l-2 7.500 6 11.500z" fill="#a81f3f" /><circle cx="24" cy="31" r="14" fill="#e79a14" /><circle cx="24" cy="30" r="13" fill="#fbc02d" /><path d="M24 21l2.800 5.800 6.300.8-4.600 4.400 1.200 6.300L24 35.200l-5.700 3.100 1.200-6.300-4.600-4.400 6.300-.8z" fill="#fff6e3" /></>}</svg>
+);
