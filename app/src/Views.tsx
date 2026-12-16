@@ -15,11 +15,11 @@ const PIPS: Record<number, [number, number][]> = {
   2: [[0, 0], [2, 4]], 3: [[0, 0], [1, 2], [2, 4]], 4: [[0, 0], [2, 0], [0, 4], [2, 4]], 5: [[0, 0], [2, 0], [1, 2], [0, 4], [2, 4]], 6: [[0, 0], [2, 0], [0, 2], [2, 2], [0, 4], [2, 4]],
   7: [[0, 0], [2, 0], [0, 2], [1, 1], [2, 2], [0, 4], [2, 4]], 9: [[0, 0], [2, 0], [0, 1.4], [2, 1.4], [1, 2], [0, 2.7], [2, 2.7], [0, 4], [2, 4]],
 };
-export const Die = ({ n }: { n: number }) => <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="10" width="88" height="88" rx="22" fill="#4f3b9b" /><rect x="6" y="4" width="88" height="88" rx="22" fill="url(#g-purple)" />{PIPS[n].map(([x, y], i) => <circle key={i} cx={28 + x * 22} cy={26 + y * 11} r="9.5" fill="#fff" />)}</svg>;
-const Flower = () => <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="url(#g-pink)">{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="20" cy="10" rx="7" ry="9.5" transform={`rotate(${a} 20 20)`} />)}</g><circle cx="20" cy="20" r="6" fill="#fbc02d" /></svg>;
+export const Die = ({ n }: { n: number }) => <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="10" width="88" height="88" rx="22" fill="#762f8e" /><rect x="6" y="4" width="88" height="88" rx="22" fill="url(#g-purple)" />{PIPS[n].map(([x, y], i) => <circle key={i} cx={28 + x * 22} cy={26 + y * 11} r="9.5" fill="#fff" />)}</svg>;
+const Flower = () => <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="url(#g-pink)">{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="20" cy="10" rx="7" ry="9.5" transform={`rotate(${a} 20 20)`} />)}</g><circle cx="20" cy="20" r="6" fill="#fed65e" /></svg>;
 /** A quick circle drawn by pen, slightly different each time. */
 const Ring = ({ k }: { k: number }) => <svg className="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M60 5C28-1 3 24 5 53S32 97 56 95 98 70 95 44 68 3 38 8" pathLength="1" transform={`rotate(${(k * 47) % 60 - 30} 50 50)`} /></svg>;
-const Tick = ({ x }: { x: number }) => <path d={`M${x} 64l10 12 18-28`} stroke="#3f9142" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+const Tick = ({ x }: { x: number }) => <path d={`M${x} 64l10 12 18-28`} stroke="#2c913f" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />;
 
 export default function View({ q, wide, seed, taps, tap, pick, slot, solved, inked }: ViewProps) {
   const no = (k: number) => taps.indexOf(k) + 1;
@@ -33,7 +33,7 @@ export default function View({ q, wide, seed, taps, tap, pick, slot, solved, ink
             {q.deco === 'lily-pad' && !odd && <svg className="under" viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="48" ry="13" fill="#0c5c5c" /><ellipse cx="50" cy="82" rx="48" ry="13" fill="url(#g-teal)" /></svg>}
             <span className={`art ${q.deco === 'odd-colour' && odd ? 'reddish' : ''}`}><ArtOf kind={q.art[k % q.art.length]} /></span>
             {q.deco && q.deco !== 'lily-pad' && q.deco !== 'odd-colour' && <svg className="over" viewBox="0 0 100 100">
-              {q.deco === 'missed-one' && !odd && <path d="M52 4C18 2 2 28 5 54s24 44 48 42 44-22 42-48S78 8 46 8" stroke="#d8344b" strokeWidth="4.5" fill="none" strokeLinecap="round" />}
+              {q.deco === 'missed-one' && !odd && <path d="M52 4C18 2 2 28 5 54s24 44 48 42 44-22 42-48S78 8 46 8" stroke="#ee1e43" strokeWidth="4.5" fill="none" strokeLinecap="round" />}
               {q.deco === 'two-ticks' && <>{<Tick x={odd ? 14 : 36} />}{odd && <Tick x={56} />}</>}
               {q.deco === 'carrot' && !odd && <g transform="translate(66 62) rotate(28)"><path d="M-4-4q-8-14-2-18M2-5q0-14 8-16" stroke="#3b8445" strokeWidth="6" strokeLinecap="round" fill="none" /><path d="M-11-4q11-8 22 0L1 36q-3 4-5 0z" fill="url(#g-orange)" stroke="#b5520f" strokeWidth="1.5" /></g>}
             </svg>}
@@ -72,7 +72,7 @@ export default function View({ q, wide, seed, taps, tap, pick, slot, solved, ink
     case 'honey': {
       const pts = q.path.map((c) => `${HEX[c].x},${HEX[c].y + 0.58}`).join(' ');
       return <Grid cols={4} rows={2.9} max={150}>{HEX.map((h, c) => { const i = q.hide.indexOf(c), v = q.start + q.path.indexOf(c); return <div key={c} className={`cell hex honey ${i >= 0 ? 'blank' : ''} ${v === q.start || v === q.start + 9 ? 'end' : ''}`} style={box(h.x - 0.5, h.y, 1, 1.155)}>{i >= 0 ? slot(i, 'in') : v}</div>; })}
-        {solved && <svg className="path" viewBox="0 0 4 2.9" aria-hidden="true"><polyline points={pts} pathLength="1" fill="none" stroke="#d8344b" strokeWidth=".07" strokeLinecap="round" strokeLinejoin="round" /><g><animateMotion dur="3s" fill="freeze" path={`M${pts.replace(/ /g, 'L')}`} /><g transform="scale(.012)">{bee([0, 0])}</g></g></svg>}</Grid>;
+        {solved && <svg className="path" viewBox="0 0 4 2.9" aria-hidden="true"><polyline points={pts} pathLength="1" fill="none" stroke="#ee1e43" strokeWidth=".07" strokeLinecap="round" strokeLinejoin="round" /><g><animateMotion dur="3s" fill="freeze" path={`M${pts.replace(/ /g, 'L')}`} /><g transform="scale(.012)">{bee([0, 0])}</g></g></svg>}</Grid>;
     }
     case 'hop': {
       const from = q.start - 2, n = q.add + 5, hops = taps.length, per = wide ? n : 5, rows = Math.ceil(n / per);

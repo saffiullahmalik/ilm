@@ -36,7 +36,7 @@ export default function MapView({ here, open, done, name, children }: { here: nu
       <div className="map" ref={map}><div className="world" style={{ aspectRatio: `${W}/900` }}><World open={open} />{children}</div></div>
       <Front />
       <button className="mini-map" aria-label={name} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); jump((e.clientX - r.left) / r.width); }}>
-        <svg viewBox="0 0 300 38" aria-hidden="true"><polyline points={[...pts, [281, 20]].join(' ')} fill="none" stroke="#fff6e3" strokeWidth="4" strokeLinejoin="round" />{pts.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={k === here ? 8 : 6} fill={done[k] ? '#159a98' : k === here ? '#fbc02d' : '#d9c8a4'} stroke="#fff6e3" strokeWidth="2.5" />)}<path d="M268 32V14l6-6 7-6 7 6 6 6v18z" fill={open ? '#fbc02d' : '#e2744f'} stroke="#fff6e3" strokeWidth="2.5" strokeLinejoin="round" /><path d="M276 32V22q5-8 10 0v10z" fill="#fff6e3" /></svg>
+        <svg viewBox="0 0 300 38" aria-hidden="true"><polyline points={[...pts, [281, 20]].join(' ')} fill="none" stroke="#ffffff" strokeWidth="4" strokeLinejoin="round" />{pts.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={k === here ? 8 : 6} fill={done[k] ? '#2db372' : k === here ? '#fed65e' : '#a3a3a3'} stroke="#ffffff" strokeWidth="2.5" />)}<path d="M268 32V14l6-6 7-6 7 6 6 6v18z" fill={open ? '#fed65e' : '#e5e5e5'} stroke="#ffffff" strokeWidth="2.5" strokeLinejoin="round" /><path d="M276 32V22q5-8 10 0v10z" fill="#ffffff" /></svg>
         <i ref={pane} />
       </button>
     </div>

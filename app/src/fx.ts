@@ -2,7 +2,7 @@
 type P = { x: number; y: number; vx: number; vy: number; r: number; a: number; va: number; life: number; max: number; c: string; s: number };
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cv: HTMLCanvasElement | undefined, g: CanvasRenderingContext2D, ps: P[] = [], raf = 0, last = 0;
-const COLORS = ['#ff5fa8', '#ffcf24', '#2fa8f5', '#4cc250', '#a054f0', '#ff8f1f'];
+const COLORS = ['#e47fa9', '#fed65e', '#4390cd', '#36a647', '#9c4095', '#ef5a2c'];
 function frame(t: number) {
   const dt = Math.min(0.04, (t - last) / 1000 || 0.016); last = t;
   const d = devicePixelRatio || 1;

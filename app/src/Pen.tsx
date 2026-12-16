@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 export type Tool = 'hand' | 'pen' | 'marker' | 'eraser';
-export const INKS = ['#2b3a8c', '#d8344b', '#0f8f8d', '#3f9142', '#ef7d1a'];
+export const INKS = ['#0e59a5', '#ee1e43', '#762f8e', '#2c913f', '#ef5a2c'];
 /** `hits`: the objects this line goes around. */
 export type Stroke = { tool: Tool; ink: string; pts: [number, number][]; hits?: number[] };
 type Props = { tool: Tool; ink: string; dark: boolean; strokes: Stroke[]; add: (s: Stroke, px: [number, number][]) => void; label: string };

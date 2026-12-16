@@ -13,7 +13,7 @@ import Lesson from './Lesson';
 const STAR8 = 'M50 4L63.500 17.400H82.500V36.500L96 50L82.500 63.500V82.500H63.500L50 96L36.500 82.500H17.500V63.500L4 50L17.500 36.500V17.400H36.500z';
 const Stone = ({ n }: { n: number }) => <span className="stone"><svg viewBox="-4 -4 108 120" aria-hidden="true"><path className="s3" d={STAR8} transform="translate(0 11)" /><path className="s1" d={STAR8} /><circle cx="50" cy="50" r="31" className="s2" /><path d="M27 41A25 25 0 0148 25" className="s4" /></svg><b>{n}</b></span>;
 const PRIZE: Art[] = ['mango', 'turtle', 'butterfly', 'apple', 'rabbit', 'star', 'bird', 'marble'];
-const Rosette = ({ art, won }: { art: Art; won: boolean }) => <span className="rosette"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M30 70L22 116l15-8 11 10 6-40zM70 70l8 46-15-8-11 10-6-40z" fill={won ? '#d8344b' : '#cdbfa6'} /><path d={STAR8} fill={won ? '#e79a14' : '#d9ccb4'} strokeWidth="6" strokeLinejoin="round" stroke={won ? '#fbc02d' : '#e9dfcb'} /><circle cx="50" cy="50" r="30" fill={won ? '#fff6e3' : '#f3ecdd'} /></svg><i><ArtOf kind={art} /></i></span>;
+const Rosette = ({ art, won }: { art: Art; won: boolean }) => <span className="rosette"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M30 70L22 116l15-8 11 10 6-40zM70 70l8 46-15-8-11 10-6-40z" fill={won ? '#335faf' : '#b5b5b5'} /><path d={STAR8} fill={won ? '#d5940b' : '#cccccc'} strokeWidth="6" strokeLinejoin="round" stroke={won ? '#fed65e' : '#e5e5e5'} /><circle cx="50" cy="50" r="30" fill={won ? '#ffffff' : '#f5f1e5'} /></svg><i><ArtOf kind={art} /></i></span>;
 
 export default function App() {
   const [data, setData] = useState<Save>(load);
@@ -56,7 +56,7 @@ export default function App() {
     <><Defs />
       {stop === null ? (
         <main className="home">
-          <nav className="side"><div className="band"><Tiles id="band" motif={['octagons', 67.5, 26]} line="#fff1d6" deep="#fbc02d" glow="#5fcabd" /></div>
+          <nav className="side"><div className="band"><Tiles id="band" motif={['octagons', 67.5, 26]} line="#f5f1e5" deep="#fed65e" glow="#a4dcea" /></div>
             <div className="logo"><b>ILM</b><small lang="en">I Love Math</small></div>
             {(['map', 'medals'] as const).map((p) => <button key={p} className="nav" aria-current={page === p ? 'page' : undefined} onClick={() => { click(); setPage(p); }}><NavArt n={p === 'map' ? 'map' : 'medal'} /><span>{p === 'map' ? t.map : t.medals}</span></button>)}
             <div className="sets">{langButton}{soundButton}</div>
@@ -83,7 +83,7 @@ export default function App() {
               </MapView>
               {all && <div className="medal"><Star on /><b>{t.medal}</b></div>}
             </> : (
-              <><div className="medalwall"><Tiles id="medals" motif={['great', 60, 230]} line="#5fbdb4" deep="#0f7480" /></div><div className="medals">{LESSONS.map((l, k) => {
+              <><div className="medalwall"><Tiles id="medals" motif={['great', 60, 230]} line="#4390cd" deep="#0e3571" /></div><div className="medals">{LESSONS.map((l, k) => {
                 const s = data.stars[l.id] ?? 0;
                 return <button key={l.id} className={`award ${s ? 'won' : ''}`} onClick={() => { click(); setStop(k); }}><Rosette art={PRIZE[k]} won={s > 0} /><b>{l.title[data.lang]}</b><span className="stars">{[1, 2, 3].map((n) => <Star key={n} on={n <= s} />)}</span></button>;
               })}</div></>
