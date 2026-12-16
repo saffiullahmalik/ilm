@@ -1,0 +1,8 @@
+import { createRoot } from 'react-dom/client';
+import '@fontsource/baloo-2/latin-500.css';
+import '@fontsource/baloo-2/latin-700.css';
+import '@fontsource/noto-nastaliq-urdu/arabic-500.css';
+import '@fontsource/noto-nastaliq-urdu/arabic-700.css';
+import './style.css';
+import App from './App';
+createRoot(document.getElementById('root')!).render(<App />);
