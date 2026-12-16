@@ -1,8 +1,9 @@
+import { Markhor } from './Markhor';
 import { useEffect, useState } from 'react';
 import { LESSONS, T, type Art } from './chapter';
 import { load, PER_LEVEL, points, save, type Save } from './store';
 import { click, setSound } from './sound';
-import { ArtOf, Defs, Markhor, Star } from './art';
+import { ArtOf, Defs, Star } from './art';
 import { SPOTS, W } from './Scene';
 import MapView from './MapView';
 import { Tiles } from './Tiles';
@@ -56,8 +57,7 @@ export default function App() {
     <><Defs />
       {stop === null ? (
         <main className="home">
-          <nav className="side"><div className="band"><Tiles id="band" motif={['octagons', 67.5, 26]} line="#f5f1e5" deep="#fed65e" glow="#a4dcea" /></div>
-            <div className="logo"><b>ILM</b><small lang="en">I Love Math</small></div>
+          <nav className="side">            <div className="logo"><b>ILM</b><small lang="en">I Love Math</small></div>
             {(['map', 'medals'] as const).map((p) => <button key={p} className="nav" aria-current={page === p ? 'page' : undefined} onClick={() => { click(); setPage(p); }}><NavArt n={p === 'map' ? 'map' : 'medal'} /><span>{p === 'map' ? t.map : t.medals}</span></button>)}
             <div className="sets">{langButton}{soundButton}</div>
           </nav>

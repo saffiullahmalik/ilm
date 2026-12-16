@@ -85,23 +85,3 @@ export function Hand({ up, flip, on, tap }: { up: number; flip?: boolean; on: (k
 }
 
 /** Guide: a young markhor. Eyes follow the pointer through --lx / --ly. */
-export const Markhor = memo(({ mood = 'happy' }: { mood?: 'happy' | 'cheer' | 'think' }) => {
-  const horn = <g><path d="M84 64C64 52 72 40 60 30 48 20 52 8 40 0c26 2 28 14 36 24 10 12 8 20 24 34z" fill="url(#g-horn)" /><path d="M80 51l12-9M70 37l14-10M61 21l13-9" stroke="#4a2810" strokeWidth="3.5" strokeLinecap="round" opacity=".7" /></g>;
-  return (
-    <svg viewBox="0 0 220 260" className={`markhor ${mood}`} aria-hidden="true">
-      <path d="M62 260c-8-62 10-96 48-96s56 34 48 96z" fill="url(#g-fur)" /><path d="M84 260c-6-42 6-68 26-68s32 26 26 68z" fill="#fff0d2" />
-      {mood === 'cheer' ? <g stroke="#bd7a43" strokeWidth="19" strokeLinecap="round"><path d="M72 206L36 160M148 206l36-46" /><path d="M36 160l-3-4M184 160l3-4" stroke="#4a2810" /></g>
-        : <g stroke="#bd7a43" strokeWidth="19" strokeLinecap="round"><path d="M72 206l-16 34" /><path className="wave" d={mood === 'think' ? 'M148 208l8-34' : 'M148 206l34-26'} /></g>}
-      <path d="M68 178q42 26 84 0l5 18q-47 26-94 0z" fill="url(#g-teal)" /><path d="M132 194l18 36-21-7-9 15-5-36z" fill="#33838b" />
-      {horn}<g transform="translate(220 0) scale(-1 1)">{horn}</g>
-      <path d="M58 92Q16 76 10 98q20 24 52 14zM162 92q42-16 48 6-20 24-52 14z" fill="url(#g-fur)" /><path d="M50 98q-20-6-28 2 12 9 30 5zM170 98q20-6 28 2-12 9-30 5z" fill="#ffb3a6" />
-      <path d="M52 98c0-36 24-52 58-52s58 16 58 52c0 44-20 80-58 80S52 142 52 98z" fill="url(#g-fur)" />
-      <path d="M74 138c0-20 14-28 36-28s36 8 36 28c0 24-14 38-36 38s-36-14-36-38z" fill="#fff0d2" /><path d="M94 170q16 40 32 0z" fill="url(#g-horn)" />
-      <path d="M88 56q22-24 44 0-6 18-22 18T88 56z" fill="url(#g-horn)" />
-      <g className="eyes"><ellipse cx="85" cy="98" rx="15" ry="17" fill="#fff" /><ellipse cx="135" cy="98" rx="15" ry="17" fill="#fff" /><g className="pupils"><circle cx="87" cy="100" r="10" fill="#2d1a10" /><circle cx="133" cy="100" r="10" fill="#2d1a10" /><circle cx="91" cy="95" r="3.6" fill="#fff" /><circle cx="137" cy="95" r="3.6" fill="#fff" /></g></g>
-      <path d="M101 125q9-7 18 0-2 9-9 9t-9-9z" fill="#5a3214" />
-      {mood === 'think' ? <path d="M101 150q9-5 18 0" stroke="#5a3214" strokeWidth="4" fill="none" strokeLinecap="round" /> : <><path d="M92 142q18 24 36 0z" fill="#a52a3a" stroke="#5a3214" strokeWidth="3" strokeLinejoin="round" /><path d="M102 152q8-4 16 0-8 8-16 0z" fill="#ff8fa3" /></>}
-      <g fill="#ff7a6b" opacity=".4"><circle cx="66" cy="124" r="10" /><circle cx="154" cy="124" r="10" /></g>
-    </svg>
-  );
-});

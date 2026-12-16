@@ -1,7 +1,8 @@
+import { Markhor } from './Markhor';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { T, starsFor, type Lang, type Lesson as L } from './chapter';
 import type { Attempt } from './store';
-import { Markhor, Star } from './art';
+import { Star } from './art';
 import { Room } from './Room';
 import { inside, isLoop } from './place';
 import { Icon } from './icons';
@@ -202,7 +203,7 @@ export default function Lesson({ lesson, lang, controls, note, log, finish, toMa
             {rings.map((g, k) => <b key={k} className={`group ${g.good ? 'good' : ''}`} style={{ left: `clamp(16px, calc(50% + ${g.x * 100}cqw), calc(100% - 16px))`, top: `clamp(16px, calc(50% + ${g.y * 100}cqw), calc(100% - 16px))` }}>{g.good ? rings.slice(0, k + 1).filter((o) => o.good).length : `${g.n}?`}</b>)}</div>
           <Pen tool={tool} ink={INKS[ink]} dark={paper === 3} strokes={strokes} add={draw} label={t.tools} />
         </div>
-        <div className={`say ${phase}`} aria-live="polite"><Markhor mood={phase === 'right' ? 'cheer' : phase === 'ask' ? 'happy' : 'think'} /><p key={msg}>{msg || tip}</p></div>
+        <div className={`say ${phase}`} aria-live="polite"><Markhor mood={phase === 'right' ? 'cheer' : phase === 'ask' ? 'happy' : 'think'} bust /><p key={msg}>{msg || tip}</p></div>
       </section>
       <section className="tray">
         {!inline && <div className="slots">{vals.map((_, k) => <div key={k} className="labelled">{q.kind === 'dice' && <i className="mini"><Die n={q.faces[k]} /></i>}{q.kind === 'strips' && q.b !== undefined && <i className={`dot ${k ? 'b' : 'a'}`} role="img" aria-label={k ? t.blue : t.pink} />}{slot(k)}</div>)}</div>}

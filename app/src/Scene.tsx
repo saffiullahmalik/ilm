@@ -2,16 +2,15 @@ import { memo, type CSSProperties, type MouseEvent, type ReactElement, type Reac
 import { rng } from './place';
 import { burstAt } from './fx';
 import { boing } from './sound';
+import { O, at, crate, f, fortBack, fortFront, fortKeep, house, lanterns, shadow, square, tent, train, wheel, type Pos } from './Buildings';
 // The chapter map, painted in layers that slide at different speeds: far things slowly, near things fast.
 // Soft, close tones: pale blue far away, calm greens, sandy earth. Strong colour is kept for small things.
-type Pos = [x: number, y: number, s?: number];
-const O: Pos = [0, 0];
-const at = ([x, y, s = 1]: Pos, kids: ReactElement) => <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${s})`}>{kids}</g>;
-export const W = 3660;
+export const W = 4080;
+/** Where the fort stands on the road. */
+export const FORT = 3560;
 export const SPOTS: [number, number][] = [[270, 672], [650, 612], [1030, 690], [1410, 612], [1790, 690], [2170, 612], [2550, 690], [2930, 618]];
 /** How fast the front plants move compared with the road. */
 const NEAR = 1.28;
-const f = (n: number) => n.toFixed(1);
 
 /** Soft, round leaves: small arcs around an oval. */
 function leafy(cx: number, cy: number, rx: number, ry: number, n: number, seed: number) {
@@ -32,7 +31,6 @@ const crown = (lobes: [number, number, number][], [d, b, l]: Tone) => <>
   <g fill={l} opacity=".8">{lobes.map(([x, y, r], i) => <path key={i} d={leaves(x - r * 0.24, y - r * 0.44, r * 0.5, r * 0.25, 12, i + 21)} />)}</g>
   <g fill="none" stroke={d} strokeWidth="2.5" strokeLinecap="round" opacity=".5">{lobes.map(([x, y, r], i) => <path key={i} d={`M${f(x + r * 0.2)} ${f(y + r * 0.2)}q5 7 12 1q5 7 12 0M${f(x - r * 0.5)} ${f(y + r * 0.34)}q5 7 12 0q5 7 12 0`} />)}</g>
 </>;
-const shadow = (rx: number, y = 4) => <ellipse cx="14" cy={y} rx={rx} ry={rx * 0.13} fill="#3a7f62" opacity=".32" />;
 const BARK = '#796f59', BARK2 = '#4f493d';
 const trunk = <><path d="M-34 9Q-13-4-14-46Q-16-84-52-112L-43-121Q-13-104-5-90Q-2-118-9-150H6Q8-112 13-88Q26-106 48-126L57-117Q20-84 18-48Q17-8 38 9Q22 2 13 10Q2 0-8 10Q-19 2-34 9z" fill={BARK} /><path d="M13-88Q26-106 48-126L57-117Q20-84 18-48Q17-8 38 9Q22 2 13 10Q4-30 8-60Q9-76 13-88z" fill={BARK2} /><path d="M-7-24q-3-20 0-34M1-4q-2-12 0-20M0-70q3-10 1-20" stroke={BARK2} strokeWidth="3" fill="none" strokeLinecap="round" /></>;
 const LOBES: [number, number, number][] = [[-62, -128, 48], [64, -130, 46], [2, -122, 48], [-34, -180, 50], [36, -186, 48]];
@@ -52,36 +50,11 @@ const fountain = <>{shadow(130, 8)}<path d="M-118-52Q0-84 118-52V-40Q0-12-118-40
   <g className="jet" fill="none" stroke="#d7fafd" strokeWidth="5" strokeLinecap="round"><path d="M0-158Q-6-196-30-190T-50-126M0-158Q6-196 30-190T50-126M0-158V-192M-54-120Q-66-100-68-58M54-120Q66-100 68-58" /></g>
   <path d="M-130-54L-118-58V-44Q0-16 118-44V-58L130-54V-2Q0 26-130-2z" fill="#f5f1e5" /><path d="M-130-54Q0-22 130-54V-44Q0-12-130-44z" fill="#e3d4a2" /><path d="M-122-34Q0-4 122-34V-8Q0 20-122-8z" fill="#335faf" />
   <g strokeLinejoin="round">{[-104, -70, -35, 0, 35, 70, 104].map((x) => { const y = -7 - (x * x) / 980; return <g key={x} transform={`translate(${x} ${y})`}><path d="M0-12L3.500-5 9-9 5-3.500 12 0 5 3.500 9 9 3.500 5 0 12-3.500 5-9 9-5 3.500-12 0-5-3.500-9-9-3.500-5z" fill="#fed65e" /><circle r="3.500" fill="#f5f1e5" /></g>; })}{[-87, -52, -17, 17, 52, 87].map((x) => { const y = -7 - (x * x) / 980; return <path key={x} d={`M${x} ${y - 7}l5 7-5 7-5-7z`} fill="#60afa0" />; })}</g></>;
-const crate = <>{shadow(46, 4)}<g>{[[-24, -44], [-6, -50], [14, -46], [26, -42], [4, -42]].map(([x, y]) => <g key={x}><ellipse cx={x} cy={y} rx="14" ry="12" fill="#ec9343" /><ellipse cx={x - 3} cy={y - 3} rx="9" ry="7" fill="#fed65e" /></g>)}</g><path d="M-44-38H46L40 4H-38z" fill="#bd7a43" /><path d="M-44-38H46l-2 10H-42zM-41-20H42l-2 10H-40z" fill="#fdc388" /><path d="M-26-38l3 42M24-38l-3 42" stroke="#825016" strokeWidth="5" /></>;
-/** Coloured lanterns on a rope. */
-const lanterns = <><path d="M-190-214Q-95-150 0-196T190-214" stroke="#4f493d" strokeWidth="4" fill="none" />{[[-140, -186, '#d87261', '#d87261'], [-72, -176, '#fed65e', '#f6d671'], [0, -196, '#3a8170', '#60afa0'], [72, -216, '#cb5e8b', '#eea2c4'], [140, -220, '#6f87b3', '#98acd7']].map(([x, y, c, l]) => <g key={x as number} transform={`translate(${x} ${y})`}><path d="M0-2v12" stroke="#4f493d" strokeWidth="3" /><path d="M-9 10h18v7H-9zM-7 60H7v6H-7z" fill="#4f493d" /><path d="M-9 17Q-28 38-7 60H7Q28 38 9 17z" fill={c as string} /><path d="M-4 17Q-14 38-3 60H3Q12 38 4 17z" fill={l as string} /><path d="M0 66v14" stroke="#fed65e" strokeWidth="4" strokeLinecap="round" /></g>)}</>;
 const pond = (p: Pos) => at(p, <><path d="M-196 8C-190-40-90-58 10-56C130-54 206-28 200 10C192 52 90 62-10 60C-120 58-200 46-196 8z" fill="#b79241" /><path d="M-182 4C-174-36-84-50 10-48C122-46 190-24 186 8C178 42 84 52-10 50C-112 48-186 38-182 4z" fill="#33838b" /><path d="M-160-2C-146-34-76-42 8-40C102-38 160-22 160 0C150 24 70 32-14 30C-96 30-164 22-160-2z" fill="#51b3b7" /><path d="M-112-16Q-60-34 12-31Q-40-22-70-8Q-100-2-112-16z" fill="#a4dcea" /><g stroke="#d7fafd" strokeWidth="4" strokeLinecap="round"><path d="M20-14h56M-34 14h44M70 12h30" /></g>
   <g><path d="M-112 18a32 11 0 1062-3l-30 1z" fill="#3d8b3d" /><path d="M-110 15a30 9 0 1058-3l-28 1z" fill="#59a747" /><path d="M78-20a26 9 0 1052-2l-26 1z" fill="#59a747" /></g><g transform="translate(-84 8)">{[[-40, '#cb5e8b'], [40, '#cb5e8b'], [-20, '#e47fa9'], [20, '#e47fa9'], [0, '#eea2c4']].map(([r, c]) => <path key={r} d="M0 0Q-11-14 0-30Q11-14 0 0z" fill={c as string} transform={`rotate(${r})`} />)}</g>
   <g fill="none" stroke="#3d8b3d" strokeWidth="6" strokeLinecap="round"><path d="M150 6Q146-50 158-96M166 8Q172-40 190-72M140 4Q132-30 122-50" /></g><g stroke="#613c11" strokeWidth="13" strokeLinecap="round"><path d="M157-94l3-24M189-70l7-18" /></g></>);
-const TENT = ['#d87261', '#f5f1e5'];
-const tent = (p: Pos, c = TENT) => at(p, <>{shadow(126, 8)}<path d="M-92-86H92V8H-92z" fill={c[1]} /><path d="M-92-86h26V8h-26zM-38-86h26V8h-26zM16-86h26V8H16zM68-86h24V8H68z" fill={c[0]} /><path d="M-92-86H92v20H-92z" fill="#402632" opacity=".25" /><path d="M-30 8Q-30-46 0-70Q30-46 30 8z" fill="#402632" /><path d="M-30 8Q-30-46 0-70Q-10-30-24 8z" fill="#fed65e" /><path d="M30 8Q30-46 0-70Q10-30 24 8z" fill="#ec9343" />
-  {[0, 1, 2, 3, 4, 5, 6].map((i) => { const x = -116 + i * 33.140; return <path key={i} d={`M0-196Q${(x + 16) * 0.3}-130 ${x}-92q16.600 26 33.140 0Q${(x + 16) * 0.42}-130 0-196z`} fill={i % 2 ? (i > 3 ? '#e6d6a3' : c[1]) : i > 3 ? '#9f584e' : c[0]} />; })}
-  <path d="M0-194v-34" stroke="#613c11" strokeWidth="5" strokeLinecap="round" /><path d="M2-228Q18-236 40-222Q22-214 2-210z" fill="#fed65e" /><circle cy="-196" r="6" fill="#fed65e" /></>);
-const pot = (p: Pos) => at(p, <><path d="M-11-34Q-26-22-24-6Q-20 8 0 8T24-6Q26-22 11-34z" fill="#bd7a43" /><path d="M6-34h5Q26-22 24-6Q20 8 0 8Q18-4 6-34z" fill="#975c22" /><path d="M-15-40h30v7h-30z" fill="#bd7a43" /><path d="M-22-14q6-7 11 0t11 0 11 0 11 0" fill="none" stroke="#f5f1e5" strokeWidth="3" /></>);
-/** The frame and the turning part are separate, so the cabins can stay upright. */
-const wheel = <>{shadow(80)}<path d="M0-130L-52 6M0-130L52 6" stroke="#335faf" strokeWidth="10" strokeLinecap="round" /><g className="turn"><circle cy="-130" r="98" fill="none" stroke="#d87261" strokeWidth="8" /><circle cy="-130" r="82" fill="none" stroke="#fed65e" strokeWidth="4" />{[0, 45, 90, 135].map((r) => <path key={r} d="M0-98V98" transform={`translate(0 -130) rotate(${r})`} stroke="#f5f1e5" strokeWidth="4" />)}{[0, 45, 90, 135, 180, 225, 270, 315].map((r, i) => <g key={r} transform={`translate(${f(Math.cos(r * 0.01745) * 98)} ${f(Math.sin(r * 0.01745) * 98 - 130)})`}><g className="cabin"><path d="M-15 8H15Q14 28 0 28T-15 8z" fill={['#3a8170', '#ec9343', '#6f87b3', '#e47fa9'][i % 4]} /><path d="M-18 4Q0-16 18 4z" fill="#f5f1e5" /><path d="M-13 4v6M13 4v6" stroke="#4f493d" strokeWidth="2.5" /></g></g>)}</g><circle cy="-130" r="13" fill="#fed65e" stroke="#b79241" strokeWidth="4" /></>;
-const house = (p: Pos) => at(p, <>{shadow(140, 8)}<path d="M-118-112H58V8H-118z" fill="#e6d6a3" /><path d="M58-112L112-96V8H58z" fill="#c8b076" /><path d="M-128-126H62v18H-128z" fill="#d87261" /><path d="M62-126L120-108v14L62-108z" fill="#9f584e" /><path d="M-118-108H58v10H-118z" fill="#bd7a43" opacity=".5" />
-  <path d="M-34 8V-52Q-34-82-8-82T18-52V8z" fill="#f5f1e5" /><path d="M-26 8V-52Q-26-74-8-74T10-52V8z" fill="#3a8170" /><path d="M-8-74Q10-74 10-52V8H-8z" fill="#31695b" /><path d="M-8-74V8" stroke="#fed65e" strokeWidth="3" /><g fill="#fed65e"><path d="M-17-52l6 8-6 8-6-8zM1-52l6 8-6 8-6-8zM-17-22l6 8-6 8-6-8zM1-22l6 8-6 8-6-8z" /></g>
-  <path d="M-100-78h42v40h-42z" fill="#f5f1e5" /><path d="M-94-72h30v28h-30z" fill="#335faf" /><path d="M-79-72v28M-94-58h30" stroke="#f5f1e5" strokeWidth="3" /><path d="M72-74l26 7v34l-26-5z" fill="#613c11" />
-  <path d="M-118-18q9-11 18 0t18 0 18 0 18 0 12 0M18-18q9-11 18 0t18 0" fill="none" stroke="#d87261" strokeWidth="4" strokeLinecap="round" /><path d="M-100-126v-26h30v26" fill="#df9e74" /><path d="M-40-128q14-30 28 0z" fill="#94a54a" />
-  {pot([-146, 4, 0.9])}{pot([-178, 8, 0.65])}</>);
 const hive = (p: Pos) => at(p, <>{shadow(52, 6)}<path d="M-38-22H38v9H-38zM-30-13h8V8h-8zM22-13h8V8h-8z" fill="#613c11" />{[[-50, 48], [-76, 44], [-100, 34], [-120, 20]].map(([y, w]) => <g key={y}><rect x={-w} y={y} width={w * 2} height="29" rx="14.500" fill="#fed65e" /><path d={`M${w * 0.35} ${y}H${w - 14}q14 0 14 14.500t-14 14.500H${w * 0.2}q${w * 0.28}-14 ${w * 0.15}-29z`} fill="#d5940b" /><path d={`M${-w * 0.65} ${y + 8}h${w * 0.6}`} stroke="#f6d671" strokeWidth="5" strokeLinecap="round" /></g>)}<ellipse cy="-36" rx="12" ry="13" fill="#613c11" /></>);
 export function bee(p: Pos) { return at(p, <><g fill="#f3fbff" stroke="#9cafab" strokeWidth="2"><ellipse cx="-4" cy="-20" rx="11" ry="17" transform="rotate(-18)" /><ellipse cx="10" cy="-18" rx="10" ry="15" transform="rotate(16)" /></g><ellipse rx="25" ry="17" fill="#fed65e" /><path d="M-23 6Q0 22 22 8Q16 17 0 17T-23 6z" fill="#ec9343" /><path d="M-9-16q6 16 0 32M4-17q6 17 0 34" stroke="#402632" strokeWidth="7" fill="none" /><circle cx="17" cy="-4" r="4" fill="#402632" /><path d="M14 5q5 4 8-1" stroke="#402632" strokeWidth="2.500" fill="none" strokeLinecap="round" /></>); }
-const dome = (x: number, y: number, r: number) => <g key={x} transform={`translate(${x} ${y})`}><path d={`M${-r} 0Q${-r * 1.25} ${-r * 0.8} 0 ${-r * 1.6}Q${r * 1.25} ${-r * 0.8} ${r} 0z`} fill="#f5f1e5" /><path d={`M${r * 0.1} ${-r * 1.5}Q${r * 1.25} ${-r * 0.8} ${r} 0H${r * 0.2}Q${r * 0.75} ${-r * 0.8} ${r * 0.1} ${-r * 1.5}z`} fill="#e3d4a2" /><path d={`M0 ${-r * 1.55}v${-r * 0.5}`} stroke="#b79241" strokeWidth="4" strokeLinecap="round" /><circle cy={-r * 1.8} r="4" fill="#fed65e" /></g>;
-/** The end of the chapter. Its doors open when every lesson is done. */
-const fort = (open: boolean) => <>{shadow(230, 10)}{dome(0, -262, 48)}{dome(-178, -232, 30)}{dome(178, -232, 30)}<path d="M-140-160H140V10H-140z" fill="#cb6b5e" /><path d={`M-140-156${'v-18h14v18h14'.repeat(10)}z`} fill="#cb6b5e" /><path d="M-104-264H104V10H-104z" fill="#d87261" /><path d="M54-264h50V10H54z" fill="#9f584e" /><path d="M-212-234h68V10h-68zM144-234h68V10h-68z" fill="#d87261" /><path d="M-164-234h20V10h-20zM184-234h28V10h-28z" fill="#9f584e" />
-  <path d="M-118-274H118v16H-118zM-221-244h86v14h-86zM135-244h86v14h-86z" fill="#f5f1e5" /><path d="M-118-262H118v5H-118z" fill="#e6d6a3" /><path d="M-74 10V-106Q-74-156 0-206Q74-156 74-106V10z" fill="#f5f1e5" /><path d={`M-74-106Q-74-156 0-206Q74-156 74-106`} fill="none" stroke="#3a8170" strokeWidth="6" strokeDasharray="3 13" strokeLinecap="round" />
-  <path d="M-58 10V-100Q-58-142 0-184Q58-142 58-100V10z" fill={open ? '#fed65e' : '#335faf'} />{open ? <><path d="M-58 10V-100Q-58-128-34-154V22zM58 10V-100Q58-128 34-154V22z" fill="#4370c1" /><g transform="translate(0 -56)"><path d="M-22-28H22Q22 12 0 16Q-22 12-22-28z" fill="#fed65e" /><path d="M6-28H22Q22 12 0 16Q12-2 6-28z" fill="#d5940b" /><path d="M-22-20q-18 0-14 14 4 10 18 10M22-20q18 0 14 14-4 10-18 10" fill="none" stroke="#d5940b" strokeWidth="6" /><path d="M-5 16H5v16H-5zM-18 32h36v12h-36z" fill="#b79241" /></g></> : <><path d="M-58 10V-100Q-58-142 0-184V10z" fill="#4370c1" /><path d="M0-184V10" stroke="#fed65e" strokeWidth="4" /><g fill="#fed65e">{[-124, -84, -44, -4].map((y) => [-29, 29].map((x) => <path key={`${x}${y}`} d={`M${x} ${y - 12}l9 12-9 12-9-12z`} />))}</g><circle cx="-9" cy="-62" r="5" fill="#f5f1e5" /><circle cx="9" cy="-62" r="5" fill="#f5f1e5" /></>}
-  {[-178, 178].map((x) => <g key={x}><path d={`M${x - 18}-160q18-30 36 0v46h-36z`} fill="#f5f1e5" /><path d={`M${x - 11}-156q11-19 22 0v35h-22z`} fill="#4370c1" /><path d={`M${x - 34}-80h68M${x - 34}-20h68`} stroke="#f5f1e5" strokeWidth="5" /></g>)}
-  <g fill="#fed65e">{[-89, 89].map((x) => [-210, -150, -90, -30].map((y) => <path key={`${x}${y}`} d={`M${x} ${y - 13}l4 9 9 4-9 4-4 9-4-9-9-4 9-4z`} />))}</g></>;
-const train = (p: Pos) => at(p, <><path d="M-210 16H196" stroke="#706955" strokeWidth="7" /><g stroke="#613c11" strokeWidth="9">{Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${-200 + i * 42} 12v14`} />)}</g><path d="M-196-84H-58V-8H-196z" fill="#3a8170" /><path d="M-196-32H-58v24H-196z" fill="#31695b" /><path d="M-202-96H-52v14H-202z" fill="#fed65e" /><g fill="#f5f1e5"><path d="M-184-72h32v30h-32zM-143-72h32v30h-32zM-102-72h32v30h-32z" /></g><path d="M-184-20l8-6 8 6-8 6zM-143-20l8-6 8 6-8 6zM-102-20l8-6 8 6-8 6z" fill="#fed65e" /><path d="M-58-18h22" stroke="#4f493d" strokeWidth="6" />
-  <path d="M-36-118H36V-8H-36z" fill="#d87261" /><path d="M14-118h22V-8H14z" fill="#9f584e" /><path d="M-48-132H48v16H-48z" fill="#335faf" /><path d="M-22-102h42v36h-42z" fill="#d7fafd" /><path d="M36-78H138Q166-70 166-40V-8H36z" fill="#d87261" /><path d="M36-36H166V-8H36z" fill="#9f584e" /><path d="M72-78h10v70H72zM112-78h10v70h-10z" fill="#fed65e" /><path d="M128-78L122-120h34l-6 48z" fill="#335faf" /><path d="M118-128h42v12h-42z" fill="#fed65e" /><circle cx="160" cy="-48" r="9" fill="#f6d671" />
-  <g fill="#fff"><circle cx="140" cy="-146" r="14" /><circle cx="118" cy="-170" r="19" /><circle cx="84" cy="-190" r="25" /></g>{[-170, -84, -8, 64, 108, 148].map((x) => <g key={x}><circle cx={x} cy="-2" r="18" fill="#3f5b70" /><circle cx={x} cy="-2" r="9" fill="#fed65e" /><circle cx={x} cy="-2" r="4" fill="#3f5b70" /></g>)}</>);
 const kiteArt = (a: string, b: string, c: string) => <g><path d="M0 60q-30 60 10 110t-10 110" stroke="#fff" strokeWidth="3" fill="none" opacity=".9" /><path d="M0-60L52 0 0 64-52 0z" fill={a} /><path d="M0-60V64L-52 0z" fill={b} /><path d="M0-26L22 0 0 26-22 0z" fill={c} /><path d="M0 60l-16 24h32z" fill={c} /></g>;
 const cloudArt = <g><path d="M-78 18C-104 18-104-16-72-18Q-64-54-26-46Q-4-82 34-58Q62-58 62-28C98-28 102 18 76 18z" fill="#fff" /><path d="M-78 18C-98 18-101-2-90-10Q-60 8-24-2Q10 12 40-2Q66 8 91-8C97 2 92 18 76 18z" fill="#d7f0fa" /></g>;
 
@@ -105,9 +78,9 @@ const sunflower = (p: Pos, lean = 0) => at(p, <g transform={`rotate(${lean})`}><
 const poppy = (p: Pos, [a, b]: [string, string]) => at(p, <><path d="M0 0Q4 24-2 56M1 30Q18 14 30 22Q20 38 1 38" stroke="#426953" strokeWidth="4" fill="#4a914c" strokeLinecap="round" strokeLinejoin="round" />{[0, 72, 144, 216, 288].map((r) => <path key={r} d="M0 0Q-17-10-11-23Q0-31 11-23Q17-10 0 0z" fill={b} transform={`rotate(${r})`} />)}{[36, 108, 180, 252, 324].map((r) => <path key={r} d="M0 0Q-9-8-6-15Q0-20 6-15Q9-8 0 0z" fill={a} transform={`rotate(${r})`} />)}<circle r="5.500" fill="#9f584e" /></>);
 const weed = (p: Pos, flower?: string) => at(p, <><g fill="#7e9233">{[-78, -48, -18, 14, 44, 76].map((r) => <path key={r} d="M0 0Q-6-18 0-34Q6-18 0 0z" transform={`rotate(${r})`} />)}</g><path d="M0 0Q-6-18 0-34Q1-16 0 0z" fill="#94a54a" transform="rotate(-18)" />{flower && <><path d="M2-4q4-20 0-34" stroke="#7e9233" strokeWidth="3" fill="none" /><circle cx="2" cy="-42" r="8" fill={flower} /><circle cx="2" cy="-42" r="3" fill="#f5f1e5" /></>}</>);
 
-/** A picture that stands in the world by itself. Touch it and it bounces. */
-const Sprite = ({ x, y, s = 1, w, h, cls = '', children }: { x: number; y: number; s?: number; w: number; h: number; cls?: string; children: ReactNode }) => (
-  <svg className={`sprite ${cls}`} viewBox={`${-w / 2} ${-h} ${w} ${h + 20}`} style={{ left: `${((x - (w * s) / 2) / W) * 100}%`, top: `${((y - h * s) / 900) * 100}%`, width: `${((w * s) / W) * 100}%`, ['--base' as string]: `${(h / (h + 20)) * 100}%`, ['--lag' as string]: `${-(x % 700) / 100}s` }}
+/** A picture that stands in the world by itself. Touch it and it bounces. `deep` is how far back it stands: far things slide a little slower. */
+const Sprite = ({ x, y, s = 1, w, h, cls = '', deep, children }: { x: number; y: number; s?: number; w: number; h: number; cls?: string; deep?: number; children: ReactNode }) => (
+  <svg className={`sprite ${cls}`} data-x={deep && x} data-deep={deep} viewBox={`${-w / 2} ${-h} ${w} ${h + 20}`} style={{ left: `${((x - (w * s) / 2) / W) * 100}%`, top: `${((y - h * s) / 900) * 100}%`, width: `${((w * s) / W) * 100}%`, ['--base' as string]: `${(h / (h + 20)) * 100}%`, ['--lag' as string]: `${-(x % 700) / 100}s` }}
     onClick={(e: MouseEvent<SVGSVGElement>) => { const el = e.currentTarget; boing(); burstAt(el, 9, 240); el.classList.remove('poke'); void el.getBoundingClientRect(); el.classList.add('poke'); }}><g>{children}</g></svg>
 );
 type Mover = ['cloud' | 'kite' | 'kite2' | 'bee', left: number, top: number, width: number];
@@ -123,42 +96,45 @@ const farTrees = (y: number, step: number, size: number, round: string, round2: 
 
 /** Everything behind the road. */
 export const Back = memo(() => <div className="layers" aria-hidden="true">
-  <Layer speed={0.1} y0={60} y1={470} over={<Movers list={[['cloud', 3, 13, 27], ['cloud', 22, 8, 32], ['cloud', 43, 15, 25], ['cloud', 62, 9, 30], ['cloud', 82, 14, 26]]} />}>
-    {[[90, 260, 300], [420, 200, 250], [960, 280, 330], [1270, 190, 240], [1600, 310, 350], [1930, 230, 280], [2380, 280, 330], [2720, 220, 280], [3080, 300, 340], [3440, 220, 280]].map(([x, h, w]) => mountain(x, 470, h, w))}
+  <Layer speed={0.05} y0={60} y1={470}><path d={`M-20 470V300${Array.from({ length: 14 }, (_, i) => `L${i * 320 + 60} ${i % 3 === 1 ? 150 : 205}L${i * 320 + 150} 262L${i * 320 + 190} 250L${i * 320 + 250} 320`).join('')}V470z`} fill="#d3e4f7" /></Layer>
+  <Layer speed={0.1} y0={40} y1={470} over={<Movers list={[['cloud', 3, 13, 27], ['cloud', 22, 8, 32], ['cloud', 43, 15, 25], ['cloud', 62, 9, 30], ['cloud', 82, 14, 26]]} />}>
+    {[[60, 330, 380], [520, 270, 330], [1010, 370, 430], [1400, 260, 320], [1780, 395, 450], [2230, 300, 360], [2690, 380, 440], [3130, 290, 350], [3560, 390, 450], [3980, 310, 370]].map(([x, h, w]) => mountain(x, 470, h, w))}
   </Layer>
   <Layer speed={0.26} y0={330} y1={640}>{land(W, 424, 24, 1, '#93d378', '#93d378')}{farTrees(440, 54, 18, '#2e9586', '#2e9586', '#3a8170')}{land(W, 462, 16, 2.1, '#60afa0', '#60afa0')}</Layer>
-  <Layer speed={0.52} y0={280} y1={640}>{farTrees(476, 118, 30, '#4ca27a', '#469270', '#2e9586')}{[[180, TEAL], [760, GOLD], [1180, TEAL], [1650, ROSE], [2080, TEAL], [2520, LIME], [2890, GOLD], [3300, TEAL]].map(([x, t]) => tree([x as number, 500, 0.72], t as Tone))}{land(W, 490, 12, 0.6, '#78d160', '#93d378', 40)}</Layer>
+  <Layer speed={0.52} y0={280} y1={640}>{farTrees(476, 118, 30, '#4ca27a', '#469270', '#2e9586')}{[[180, TEAL], [760, GOLD], [1180, TEAL], [1650, ROSE], [2080, TEAL], [2520, LIME], [2890, GOLD], [3300, TEAL], [3700, LIME]].map(([x, t]) => tree([x as number, 500, 0.72], t as Tone))}{land(W, 490, 12, 0.6, '#78d160', '#93d378', 40)}</Layer>
 </div>);
-const road = (() => { const p = [[-80, 640], ...SPOTS, [3410, 655], [W + 80, 640]]; let d = `M${p[0]}`; for (let i = 0; i < p.length - 1; i++) { const m = (p[i][0] + p[i + 1][0]) / 2; d += `C${m} ${p[i][1]} ${m} ${p[i + 1][1]} ${p[i + 1]}`; } return d; })();
+const road = (() => { const p = [[-80, 640], ...SPOTS, [3230, 672], [FORT, 672], [FORT + 330, 672], [W + 80, 630]]; let d = `M${p[0]}`; for (let i = 0; i < p.length - 1; i++) { const m = (p[i][0] + p[i + 1][0]) / 2; d += `C${m} ${p[i][1]} ${m} ${p[i + 1][1]} ${p[i + 1]}`; } return d; })();
 /** The ground you walk on, with the landmark of each lesson. */
 export const World = memo(({ open }: { open: boolean }) => (<>
   <svg className="scene" viewBox={`0 0 ${W} 900`} aria-hidden="true">
     <path d={`M-20 540H${W + 20}V920H-20z`} fill="#cbac77" /><path d={`M-20 730Q400 700 900 742T1900 730T2900 742T${W + 20} 726V920H-20z`} fill="#c3aa73" />
     {fringe(W, 545, '#78d160', '#a18e71')}
-    <g fill="#a18e71" opacity=".55">{Array.from({ length: 60 }, (_, i) => <ellipse key={i} cx={(i * 197) % W} cy={578 + ((i * 67) % 230)} rx={5 + (i % 4) * 3} ry={2 + (i % 2)} />)}</g>
-    <path d="M3354 530V650H3466V530z" fill="#f2d796" /><path d="M3354 530V620M3466 530V620" stroke="#b79241" strokeWidth="7" /><path d={road} stroke="#a18e71" strokeWidth="126" fill="none" transform="translate(0 7)" /><path d={road} stroke="#b79241" strokeWidth="124" fill="none" /><path d={road} stroke="#f2d796" strokeWidth="112" fill="none" /><path d="M3360 540H3460V640H3360z" fill="#f2d796" /><path d={road} stroke="#f2d796" strokeWidth="60" fill="none" /><path d={road} stroke="#ffffff" strokeWidth="14" strokeDasharray="1 31" strokeLinecap="round" fill="none" />
-    {[[90, 800], [440, 566], [480, 772], [830, 580], [860, 806], [1215, 790], [1600, 572], [1560, 786], [1985, 790], [2000, 574], [2370, 786], [2740, 570], [2745, 790], [3120, 770], [3200, 800]].map(([x, y], i) => weed([x, y, 0.9 + (i % 3) * 0.2], i % 3 === 0 ? '#d87261' : i % 3 === 1 ? '#fed65e' : undefined))}
+    <g fill="#a18e71" opacity=".55">{Array.from({ length: 60 }, (_, i) => <ellipse key={i} cx={(i * 197) % 3180} cy={578 + ((i * 67) % 230)} rx={5 + (i % 4) * 3} ry={2 + (i % 2)} />)}</g>
+    <path d={road} stroke="#a18e71" strokeWidth="126" fill="none" transform="translate(0 7)" /><path d={road} stroke="#b79241" strokeWidth="124" fill="none" /><path d={road} stroke="#f2d796" strokeWidth="112" fill="none" /><path d={road} stroke="#f2d796" strokeWidth="60" fill="none" /><path d={road} stroke="#ffffff" strokeWidth="14" strokeDasharray="1 31" strokeLinecap="round" fill="none" />
+    {[[90, 800], [440, 566], [480, 772], [830, 580], [860, 806], [1215, 790], [1600, 572], [1560, 786], [1985, 790], [2000, 574], [2370, 786], [2740, 570], [2745, 790], [3120, 780], [3900, 780]].map(([x, y], i) => weed([x, y, 0.9 + (i % 3) * 0.2], i % 3 === 0 ? '#d87261' : i % 3 === 1 ? '#fed65e' : undefined))}
     {rock([560, 792, 0.42])}{rock([1270, 574, 0.4])}{rock([1905, 802, 0.45])}{rock([2460, 572, 0.38])}{rock([3080, 800, 0.5])}
   </svg>
-  <Sprite x={420} y={536} s={1.1} w={250} h={240} cls="sway">{tree(O, LIME, ['#ec9343', '#bd7a43'])}</Sprite>
+  <Sprite x={420} y={526} s={1.1} w={250} h={240} cls="sway" deep={-0.05}>{tree(O, LIME, ['#ec9343', '#bd7a43'])}</Sprite>
   <Sprite x={130} y={548} s={1.72} w={250} h={240} cls="sway">{tree(O, MANGO, ['#fed65e', '#ec9343'])}</Sprite>
   <Sprite x={300} y={556} s={0.95} w={110} h={66}>{crate}</Sprite>
   <Sprite x={830} y={546} s={1.22} w={430} h={350} cls="sway slow">{banyan}</Sprite>
   <Sprite x={590} y={524} s={0.74} w={420} h={130}>{pond([0, -60])}</Sprite>
-  <Sprite x={1185} y={544} s={1.36} w={240} h={245}>{wheel}</Sprite>
-  <Sprite x={1030} y={550} s={1.1} w={270} h={240}>{tent(O, ['#d87261', '#f5f1e5'])}</Sprite>
-  <Sprite x={1478} y={538} s={1.12} w={330} h={160}>{house(O)}</Sprite><Sprite x={1690} y={560} s={0.78} w={270} h={200}>{fountain}</Sprite>
-  <Sprite x={1822} y={538} s={1.25} w={150} h={230}>{pine(O)}</Sprite><Sprite x={2030} y={536} s={1.45} w={150} h={230}>{pine(O)}</Sprite><Sprite x={1925} y={550} s={1.85} w={150} h={230}>{pine(O)}</Sprite>
-  <Sprite x={2320} y={540} s={1.45} w={250} h={240} cls="sway">{tree(O, GOLD)}</Sprite><Sprite x={2150} y={546} s={0.95} w={120} h={130}>{hive(O)}</Sprite><Sprite x={2238} y={556} s={1.25} w={120} h={130}>{hive(O)}</Sprite>
-  <Sprite x={2465} y={544} s={1.2} w={250} h={240} cls="sway">{tree(O, TEAL)}</Sprite><Sprite x={2710} y={546} s={1.35} w={250} h={240} cls="sway">{tree(O, ROSE)}</Sprite><Sprite x={2570} y={540} s={0.82} w={400} h={230} cls="swingy">{lanterns}</Sprite>
-  <Sprite x={2955} y={544} s={0.98} w={420} h={220}>{train(O)}</Sprite>
-  <Sprite x={3410} y={548} s={1.12} w={470} h={350}>{fort(open)}</Sprite>
+  <Sprite x={1218} y={524} s={1.42} w={260} h={250} deep={-0.05}>{wheel}</Sprite>
+  <Sprite x={1030} y={548} s={1.2} w={280} h={270}>{tent}</Sprite>
+  <Sprite x={1592} y={546} s={1.22} w={450} h={270}>{house}</Sprite><Sprite x={1752} y={566} s={0.72} w={270} h={200}>{fountain}</Sprite>
+  <Sprite x={1892} y={526} s={1.25} w={150} h={230} deep={-0.05}>{pine(O)}</Sprite><Sprite x={2050} y={530} s={1.45} w={150} h={230} deep={-0.03}>{pine(O)}</Sprite><Sprite x={1945} y={552} s={1.85} w={150} h={230}>{pine(O)}</Sprite>
+  <Sprite x={2300} y={526} s={1.45} w={250} h={240} cls="sway" deep={-0.05}>{tree(O, GOLD)}</Sprite><Sprite x={2150} y={546} s={0.95} w={120} h={130}>{hive(O)}</Sprite><Sprite x={2238} y={556} s={1.25} w={120} h={130}>{hive(O)}</Sprite>
+  <Sprite x={2470} y={522} s={1.3} w={250} h={240} cls="sway" deep={-0.06}>{tree(O, TEAL)}</Sprite><Sprite x={2730} y={528} s={1.4} w={250} h={240} cls="sway" deep={-0.04}>{tree(O, ROSE)}</Sprite><Sprite x={2555} y={552} s={0.92} w={440} h={245}>{lanterns}</Sprite>
+  <Sprite x={2985} y={540} s={1.02} w={470} h={220}>{train}</Sprite>
+  <Sprite x={3270} y={528} s={1.3} w={150} h={230} deep={-0.06}>{pine(O)}</Sprite><Sprite x={3880} y={530} s={1.5} w={250} h={240} cls="sway" deep={-0.06}>{tree(O, MANGO, ['#fed65e', '#ec9343'])}</Sprite><Sprite x={3440} y={522} s={1.2} w={250} h={240} cls="sway" deep={-0.08}>{tree(O, TEAL)}</Sprite>
+  <svg className="sprite still" viewBox="-430 -180 860 400" style={{ left: `${((FORT - 430) / W) * 100}%`, top: `${((655 - 180) / 900) * 100}%`, width: `${(860 / W) * 100}%` }}>{square}</svg>
+  <Sprite x={FORT} y={648} s={1.06} w={700} h={360} deep={-0.028}>{fortBack}</Sprite><Sprite x={FORT} y={648} s={1.06} w={300} h={380} deep={-0.015}>{fortKeep}</Sprite><Sprite x={FORT} y={648} s={1.06} w={700} h={260}>{fortFront(open)}</Sprite>
   <Movers list={[['kite', 39.5, 15, 12], ['kite2', 44, 11, 9], ['bee', 58, 44, 7], ['bee', 63, 50, 6], ['bee', 60.5, 34, 5]]} />
 </>));
 /** Plants and stones close to us. They pass by fastest. */
 export const Front = memo(() => { const w = W * NEAR; return <div className="layers front" aria-hidden="true"><Layer speed={NEAR} y0={740} y1={900} w={w}>
   {land(w, 852, 8, 1.2, '#68c15d', '#78d160', 110, 8)}
-  {Array.from({ length: 10 }, (_, i) => { const x = i * 460; return <g key={i}>
+  {Array.from({ length: 12 }, (_, i) => { const x = i * 460; return <g key={i}>
     {i % 2 ? bush([x + 60, 898, 0.95], TEAL, '#e47fa9') : bush([x + 60, 900, 1], MANGO, '#ec9343')}
     {rock([x + 215, 892, 0.95])}{i % 3 === 0 && rock([x + 285, 896, 0.6])}
     {poppy([x + 152, 862, 0.8], ['#e2716d', '#db4745'])}{poppy([x + 306, 856, 0.7], ['#eea2c4', '#e47fa9'])}{poppy([x + 336, 866, 0.9], ['#f6d671', '#ec9343'])}
