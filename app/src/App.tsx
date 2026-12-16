@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LESSONS, T, type Art } from './chapter';
 import { load, PER_LEVEL, points, save, type Save } from './store';
 import { click, setSound } from './sound';
 import { ArtOf, Defs, Markhor, Star } from './art';
-import { SPOTS, W, World } from './Scene';
+import { SPOTS, W } from './Scene';
+import MapView from './MapView';
+import { Tiles } from './Tiles';
 import { Icon, NavArt } from './icons';
 import Lesson from './Lesson';
 
@@ -23,24 +25,11 @@ export default function App() {
   const firstNew = LESSONS.findIndex((l) => !data.stars[l.id]);
   const all = firstNew < 0, here = all ? LESSONS.length - 1 : firstNew;
   const level = Math.floor(data.xp / PER_LEVEL) + 1, part = data.xp % PER_LEVEL;
-  const map = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     save(data); setSound(data.sound);
     document.documentElement.lang = data.lang;
     document.documentElement.dir = data.lang === 'ur' ? 'rtl' : 'ltr';
   }, [data]);
-  useEffect(() => {
-    const m = map.current;
-    if (stop === null && m) m.scrollLeft = (SPOTS[here][0] / W) * m.scrollWidth - m.clientWidth / 2;
-  }, [stop, here, page]);
-  useEffect(() => { // an ordinary mouse wheel moves along the road
-    const m = map.current; if (!m) return;
-    const on = (e: WheelEvent) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); m.scrollLeft += e.deltaY * (e.deltaMode ? 30 : 1); } };
-    m.addEventListener('wheel', on, { passive: false });
-    return () => m.removeEventListener('wheel', on);
-  }, [stop, page]);
-  const slide = (d: number) => { click(); map.current?.scrollBy({ left: d * map.current.clientWidth * 0.7, behavior: 'smooth' }); };
   useEffect(() => {
     if (!note) return;
     const id = setTimeout(() => setNote(''), 3500);
@@ -67,7 +56,7 @@ export default function App() {
     <><Defs />
       {stop === null ? (
         <main className="home">
-          <nav className="side">
+          <nav className="side"><div className="band"><Tiles id="band" motif={['octagons', 67.5, 26]} line="#fff1d6" deep="#fbc02d" glow="#5fcabd" /></div>
             <div className="logo"><b>ILM</b><small lang="en">I Love Math</small></div>
             {(['map', 'medals'] as const).map((p) => <button key={p} className="nav" aria-current={page === p ? 'page' : undefined} onClick={() => { click(); setPage(p); }}><NavArt n={p === 'map' ? 'map' : 'medal'} /><span>{p === 'map' ? t.map : t.medals}</span></button>)}
             <div className="sets">{langButton}{soundButton}</div>
@@ -79,8 +68,7 @@ export default function App() {
               {score}
             </header>
             {page === 'map' ? <>
-              <div className="map" ref={map} dir="ltr">
-                <div className="world" style={{ aspectRatio: `${W}/900` }}><World />
+              <MapView here={here} open={all} done={LESSONS.map((l) => !!data.stars[l.id])} name={t.map}>
                   {LESSONS.map((l, k) => {
                     const s = data.stars[l.id] ?? 0;
                     return (
@@ -92,15 +80,13 @@ export default function App() {
                       </button>
                     );
                   })}
-                </div>
-              </div>
-              <button className="round go-l" aria-label={t.left} onClick={() => slide(-1)}><Icon n="back" /></button><button className="round go-r" aria-label={t.right} onClick={() => slide(1)}><Icon n="back" /></button>
+              </MapView>
               {all && <div className="medal"><Star on /><b>{t.medal}</b></div>}
             </> : (
-              <div className="medals">{LESSONS.map((l, k) => {
+              <><div className="medalwall"><Tiles id="medals" motif={['great', 60, 230]} line="#5fbdb4" deep="#0f7480" /></div><div className="medals">{LESSONS.map((l, k) => {
                 const s = data.stars[l.id] ?? 0;
                 return <button key={l.id} className={`award ${s ? 'won' : ''}`} onClick={() => { click(); setStop(k); }}><Rosette art={PRIZE[k]} won={s > 0} /><b>{l.title[data.lang]}</b><span className="stars">{[1, 2, 3].map((n) => <Star key={n} on={n <= s} />)}</span></button>;
-              })}</div>
+              })}</div></>
             )}
           </div>
         </main>

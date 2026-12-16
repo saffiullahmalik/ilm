@@ -15,7 +15,9 @@ To try it on a phone or tablet on the same Wi-Fi: `npm run dev -- --host`, then 
 | `src/chapter.ts` | Lessons, questions, all English and Urdu wording |
 | `src/Views.tsx` | How each kind of question looks and reacts |
 | `src/Pen.tsx` | Pen, highlighter and eraser layer |
-| `src/Scene.tsx`, `src/art.tsx` | Backgrounds, objects, the markhor (all original, drawn in code) |
+| `src/Scene.tsx`, `src/MapView.tsx` | The map in sliding layers; dragging, wheel and little map |
+| `src/Tiles.tsx` | Islamic geometric tessellations, built from polygons |
+| `src/Room.tsx`, `src/art.tsx` | Lesson room, objects, hands, the markhor (all original, drawn in code) |
 | `src/Lesson.tsx`, `src/App.tsx` | Lesson screen, map |
 | `src/honey.ts`, `src/place.ts` | Bee puzzle solver, placing objects without overlaps |
 

@@ -1,19 +1,21 @@
 import { memo } from 'react';
 import type { Art, Theme } from './chapter';
 import { ArtOf } from './art';
+import { Tiles, type Motif } from './Tiles';
 // The room a lesson happens in: a tiled wall, a wooden table and a few things on it. Quiet colours, so the board stays the star.
 const LOOK: Record<Theme, [wall: string, line: string, deep: string, toy: Art]> = {
-  orchard: ['#1d8a8a', '#56b5ac', '#0f6269', 'mango'], pond: ['#3179b0', '#69a7d1', '#1f5687', 'turtle'], fair: ['#c74862', '#e27f8f', '#942c49', 'butterfly'], hills: ['#4d9460', '#86bd86', '#2f6b48', 'apple'],
-  snow: ['#5d74bd', '#93a7dd', '#3f5194', 'rabbit'], bees: ['#d98b2b', '#f0b65c', '#a9601a', 'bird'], night: ['#40397f', '#7268b5', '#2a2459', 'star'], rail: ['#bb5f42', '#dc9170', '#86402c', 'marble'],
+  orchard: ['#26999a', '#6fcabd', '#12707a', 'mango'], pond: ['#3a8cc4', '#83c0e2', '#22659a', 'turtle'], fair: ['#dd5a68', '#f49a98', '#a83852', 'butterfly'], hills: ['#5aa866', '#9ad293', '#357d54', 'apple'],
+  snow: ['#7488cf', '#aebdec', '#5062a6', 'rabbit'], bees: ['#eda03a', '#ffcd78', '#bd6d20', 'bird'], night: ['#54489a', '#8b7fd0', '#372f70', 'star'], rail: ['#d8734d', '#f2a982', '#a04e35', 'marble'],
 };
-const STAR8 = 'M60 18L72 31L90 30L89 48L102 60L89 72L90 90L72 89L60 102L48 89L30 90L31 72L18 60L31 48L30 30L48 31z';
+/** Every lesson has its own tessellation. */
+const MOTIF: Record<Theme, Motif> = { orchard: ['octagons', 67.5, 118], pond: ['hexagons', 60, 92], fair: ['twelves', 60, 168], hills: ['trihex', 60, 120], snow: ['great', 60, 210], bees: ['rhombi', 55, 138], night: ['twelves', 75, 168], rail: ['octagons', 52, 118] };
 export const Room = memo(({ theme }: { theme: Theme }) => {
   const [wall, line, deep, toy] = LOOK[theme];
   return (
     <div className="room" style={{ background: wall }} aria-hidden="true">
-      <svg className="wall" width="100%" height="100%"><defs><pattern id={`tile-${theme}`} width="120" height="120" patternUnits="userSpaceOnUse">
-        <path d={STAR8} fill={deep} opacity=".22" /><g fill="none" stroke={line} strokeWidth="2.5" strokeLinejoin="round" opacity=".5"><path d={STAR8} /><path d="M60 0V18M60 102V120M0 60H18M102 60H120M90 30L120 0M30 30L0 0M30 90L0 120M90 90L120 120" /></g><path d="M60 44l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill={line} opacity=".55" />
-      </pattern></defs><rect width="100%" height="100%" fill={`url(#tile-${theme})`} /></svg>
+      <div className="wall"><Tiles id={theme} motif={MOTIF[theme]} line={line} deep={deep} /></div>
+      <div className="sun" />
+      <svg className="bunting" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMin slice">{[0, 1, 2, 3].map((k) => <g key={k} transform={`translate(${k * 400} 0)`}><path d="M0 12Q200 92 400 12" fill="none" stroke="#fff1d6" strokeWidth="4" />{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const t = (i + 0.5) / 8, x = t * 400, y = 12 + 160 * t * (1 - t); return <g key={i} transform={`translate(${x} ${y}) rotate(${(0.5 - t) * 34})`}><path d="M-17 0H17L0 38z" fill={['#fbc02d', '#e5604d', '#fff1d6', '#2f9f9a'][(i + k) % 4]} /><path d="M0 0H17L0 38z" fill="#5b2a1c" opacity=".14" /></g>; })}</g>)}</svg>
       <div className="frieze" style={{ ['--a' as string]: deep, ['--b' as string]: line }} /><div className="table" />
       <svg className="prop left" viewBox="0 0 200 250">
         <ellipse cx="100" cy="240" rx="88" ry="10" fill="#4a2716" opacity=".45" />

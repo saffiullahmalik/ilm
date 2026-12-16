@@ -1,3 +1,4 @@
+import { star } from '../src/Tiles';
 import { expect, it } from 'vitest';
 import { LESSONS, starsFor } from '../src/chapter';
 import { solve } from '../src/honey';
@@ -41,4 +42,12 @@ it('knows when a pen line goes around something', () => {
   expect(isLoop([[0, 0], [50, 2], [100, 0]])).toBe(false);
   expect(inside([100, 100], ring(1))).toBe(true);
   expect(inside([150, 100], ring(1))).toBe(false);
+});
+
+it('tile stars meet their neighbours in the middle of each side', () => {
+  for (const n of [3, 4, 6, 8, 12]) {
+    const s = star(n, 0, 60); expect(s.length).toBe(n * 2);
+    expect(s[0][0]).toBeCloseTo(0.5 / Math.tan(Math.PI / n)); expect(s[0][1]).toBeCloseTo(0);
+    const r = Math.hypot(...s[1]); expect(r).toBeGreaterThan(0); expect(r).toBeLessThan(0.5 / Math.sin(Math.PI / n));
+  }
 });
